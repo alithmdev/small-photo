@@ -4,8 +4,9 @@ const el = (tag, words, cls) => { const e = document.createElement(tag); if (wor
 
 const done = [], used = new Set()
 let busy = false
+const size = () => document.querySelector('[name=limit]:checked').value
 const limit = () => {
-  if ($('limit').value !== 'own') return Number($('limit').value)
+  if (size() !== 'own') return Number(size())
   const kb = Math.round(Number($('own').value))
   if (!(kb >= 10 && kb <= 50_000)) throw new Error('The limit has to be between 10 and 50,000 KB')
   return kb * 1000
@@ -76,7 +77,7 @@ async function work(files) {
 
 $('pick').addEventListener('click', () => $('file').click())
 $('file').addEventListener('change', async e => { await work(e.target.files); e.target.value = '' })
-$('limit').addEventListener('change', () => { $('ownbox').hidden = $('limit').value !== 'own' })
+for (const r of document.querySelectorAll('[name=limit]')) r.addEventListener('change', () => { $('ownbox').hidden = size() !== 'own' })
 $('all').addEventListener('click', async () => { for (const d of done) { save(d.file, d.name); await new Promise(r => setTimeout(r, 350)) } })
 document.addEventListener('dragover', e => e.preventDefault())
 document.addEventListener('drop', e => { e.preventDefault(); if (e.dataTransfer.files.length) work(e.dataTransfer.files) })

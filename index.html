@@ -2,100 +2,95 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Small Photo: make photos small enough to send | Alithm</title>
-<meta name="description" content="Makes photos fit under a size limit and takes out the hidden location. Nothing is uploaded.">
-<meta name="theme-color" content="#0a0a0b">
-<meta property="og:title" content="Small Photo: make photos small enough to send">
-<meta property="og:description" content="Makes photos fit under a size limit and takes out the hidden location. Nothing is uploaded.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reduce image size in KB: 100, 200, 500 KB or 1 MB, free</title>
+<meta name="description" content="Make a photo smaller than 100 KB, 200 KB, 500 KB or 1 MB, and take out the hidden location and phone details. Free, no account, nothing is uploaded.">
+<link rel="canonical" href="https://alithm.dev/small-photo">
+<meta name="robots" content="max-image-preview:large">
+<meta name="theme-color" content="#1a2258">
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+<meta property="og:title" content="Reduce image size in KB: 100, 200, 500 KB or 1 MB, free">
+<meta property="og:description" content="Make a photo smaller than 100 KB, 200 KB, 500 KB or 1 MB, and take out the hidden location and phone details. Free, no account, nothing is uploaded.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://alithm.dev/small-photo">
 <meta property="og:site_name" content="Alithm">
-<meta property="og:image" content="https://alithm.dev/pictures/small-photo.png">
+<meta property="og:image" content="https://alithm.dev/look/small-photo-link.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A photo of a sunset over a lake that was pressed down to a small size.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://alithm.dev/small-photo">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0b'/%3E%3Cpath d='M18 46 32 16l14 30M24 36h16' stroke='%23e8e8ea' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<style>:root{--bg:#0a0a0b;--panel:#111113;--field:#17171a;--line:#2b2b31;--text:#e8e8ea;--muted:#a3a3ad;--accent:#8ab4ff;--red:#ff9b93;--yellow:#f0cf7a;--green:#8fdcae;color-scheme:dark}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:780px;margin:0 auto;padding:0 20px}
-header{border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px}
-a{color:var(--accent)}
-.logo{display:flex;align-items:center;gap:10px;font-weight:650;text-decoration:none;color:var(--text)}
-.logo svg{width:28px;height:28px}
-main{padding:48px 0 72px}
-h1{font-size:clamp(30px,6vw,44px);line-height:1.12;letter-spacing:-1px;margin:0 0 14px;font-weight:680}
-h2{font-size:21px;margin:44px 0 12px;letter-spacing:-.2px}
-h3{font-size:17px;margin:0 0 4px}
-.lead{font-size:18px;color:var(--muted);margin:0 0 28px}
-p{margin:0 0 12px}
-.quiet{color:var(--muted);font-size:15px}
-label{display:block;font-weight:560;margin:0 0 6px}
-input,textarea,select{width:100%;font:inherit;color:var(--text);background:var(--field);border:1px solid #4a4a54;border-radius:10px;padding:11px 13px;min-height:46px}
-textarea{min-height:190px;resize:vertical;font:14px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
-textarea.words{font:inherit;min-height:175px}
-::placeholder{color:#83838d;opacity:1}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-button,.button{font:inherit;font-weight:600;border-radius:10px;border:1px solid #4a4a54;background:transparent;color:var(--text);padding:10px 18px;min-height:46px;cursor:pointer;text-decoration:none;display:inline-block}
-button.main{background:var(--text);color:#0a0a0b;border-color:var(--text)}
-button:hover{border-color:var(--muted)}
-button.main:hover{background:#fff}
-button:disabled{opacity:.55;cursor:default}
-.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:14px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.two>div{min-width:0}
-.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
-.sum{font-size:20px;font-weight:620;margin:30px 0 14px}
-.hit{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:16px 18px;margin:0 0 12px;overflow-wrap:anywhere}
-.hit p{margin:0;color:var(--muted)}
-.hit p.big{color:var(--text)}.hit p.red,.hit p.error{color:var(--red)}.hit p.yellow{color:var(--yellow)}
-.hit .where{font-size:14px;margin-top:8px}
-.mark{display:inline-block;font-size:13px;font-weight:650;margin-bottom:6px}
-.red{color:var(--red)}.yellow{color:var(--yellow)}.green{color:var(--green)}
-code,pre{font:13.5px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
-pre{background:var(--field);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;margin:8px 0 14px}
-.hit code{display:block;margin-top:8px;color:var(--text)}
-.big{font-size:clamp(24px,5vw,34px);font-weight:680;letter-spacing:-.5px;line-height:1.2;margin:4px 0 8px}
-.error{color:var(--red);font-weight:560}
-ul{padding-left:20px;margin:0 0 12px}
-li{margin:0 0 6px}
-footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:14px}
-footer .wrap{display:flex;gap:8px 20px;flex-wrap:wrap}
-@media(max-width:560px){.two{grid-template-columns:1fr}main{padding-top:32px}.box{padding:18px}}</style>
+<link rel="preload" href="/look/bric.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232747ff'/%3E%3Cpath d='M17 47 32 17l15 30M23.500 37h17' stroke='%23fff' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='51' cy='16' r='5' fill='%23ffb300'/%3E%3C/svg%3E">
+<style>@font-face{font-family:Bric;src:url(/look/bric.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:only light;--ink:#10141f;--sun:#ffb300;--blue:#2747ff;--tint:#eaeeff;--fh:62px;--fs:19px;--ls:13px;--bg:#1a2258;--fg:#fff;--pad:clamp(18px,4vw,72px)}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}body{font:500 18px/1.55 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:3px}h1,h2,h3,button,.button,b,strong,.big,.sum{font-family:Bric,system-ui,sans-serif;font-weight:700}
+h1{text-wrap:balance;font-size:clamp(38px,4.5vw,84px);line-height:.98;letter-spacing:-.035em}h2{font-size:clamp(27px,2.5vw,40px);line-height:1.06;letter-spacing:-.025em;text-wrap:balance}h3{font-size:19px;line-height:1.25;letter-spacing:-.01em}
+:focus-visible{outline:4px solid var(--sun);outline-offset:3px;border-radius:8px}
+/* The scene: the picture from the film, the words and the tool on its empty side */
+.top{position:relative;background:var(--bg);color:var(--fg);overflow:hidden}
+.scene img{color:transparent;position:absolute;inset:0 0 auto;width:100%;height:min(56.25vw,960px);min-height:680px;object-fit:cover;object-position:100% 40%;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}
+header{position:relative;display:flex;align-items:center;gap:clamp(16px,2.4vw,34px);padding:26px var(--pad)}header svg{display:block;height:34px}header a{text-decoration:none;font-weight:650}header a:first-child{margin-right:auto}header a:not(:first-child):hover{text-decoration:underline}
+.in{position:relative;width:min(34vw,600px);min-width:370px;margin-left:var(--pad);padding:clamp(20px,5vh,74px) 0 74px;min-height:min(50vw,820px)}
+.lead{margin-top:.95em;max-width:27em}.quiet{font-size:15px;opacity:.86}.in>.quiet{margin-top:12px}
+/* One white tray. Tinted wells take something in, the black button does the thing, blue is what you chose. */
+.tray{display:flex;flex-wrap:wrap;gap:6px;margin-top:24px;padding:8px;border-radius:30px;background:#fff;color:var(--ink);container-type:inline-size}
+.tray>*,.tray .cells>*{flex:1 1 100%;min-width:0}.cells{display:grid;grid-template-columns:1fr 1fr;gap:6px}.cells>.all{grid-column:1/-1}
+.well{position:relative;display:block;border-radius:22px;background:var(--tint);transition:background .2s,box-shadow .2s}.well>span{position:absolute;left:20px;top:9px;font-size:var(--ls);line-height:1.25;font-weight:600;color:#465074;pointer-events:none;white-space:nowrap}
+.well :is(input:not([type=radio],[type=checkbox]),select){display:block;width:100%;height:var(--fh);padding:22px 18px 0 20px;border:0;border-radius:inherit;background:none}
+.well textarea{display:block;width:100%;min-height:104px;padding:0 18px 12px 20px;margin-top:29px;border:0;border-radius:0 0 22px 22px;line-height:1.4;background:none;resize:vertical;scrollbar-width:thin}
+.well :is(input,select,textarea){font-family:inherit;font-size:var(--fs);font-weight:600;letter-spacing:-.01em;color:var(--ink);outline:0;-webkit-appearance:none;appearance:none}.well ::placeholder{color:#5f6a90;opacity:1;font-weight:500}.well textarea.code{font:500 15px/1.5 ui-monospace,Consolas,monospace}
+.well:hover{background:#e0e6ff}.well:focus-within{background:#fff;box-shadow:inset 0 0 0 3px var(--sun)}
+.date:after,.duo:after{content:"";position:absolute;right:18px;bottom:12px;width:20px;height:20px;pointer-events:none;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2310141f' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.5 7.5 5.5 5.5 5.5-5.5'/%3E%3C/svg%3E")}
+.date:after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%2310141f'%3E%3Crect x='2' y='3.5' width='16' height='3.6' rx='1.8'/%3E%3Ccircle cx='4' cy='11' r='1.9'/%3E%3Ccircle cx='10' cy='11' r='1.9'/%3E%3Ccircle cx='16' cy='11' r='1.9'/%3E%3Ccircle cx='4' cy='16.5' r='1.9'/%3E%3Ccircle cx='10' cy='16.5' r='1.9' fill='%23ff4b3e'/%3E%3C/svg%3E")}
+.date input{cursor:pointer}.date input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:auto;height:auto;margin:0;padding:0;opacity:0;cursor:pointer}.well input::-webkit-date-and-time-value{text-align:left}.well input::-webkit-datetime-edit{padding:0}
+.duo{display:flex}.duo input{flex:0 0 34%;width:34%!important;padding-right:0!important}.duo select{flex:1;padding-left:8px!important;padding-right:40px!important;cursor:pointer;align-items:center;align-content:center;line-height:1.3}input[type=number]{-moz-appearance:textfield;appearance:textfield}input::-webkit-inner-spin-button{display:none}
+@supports (appearance:base-select){.well select,.well select::picker(select){appearance:base-select}.well select::picker-icon{display:none}.well select::picker(select){margin-block:10px;padding:7px;border:0;border-radius:24px;background:#fff;color:var(--ink);box-shadow:0 24px 60px -12px rgb(6 10 50/.55)}.well option{padding:11px 34px 11px 17px;border-radius:17px;min-height:0}.well option::checkmark{display:none}.well option:is(:hover,:focus-visible){background:var(--tint);outline:0}.well option:checked{background:var(--blue);color:#fff}}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:29px 6px 6px}.seg:focus-within{background:var(--tint);box-shadow:none}.seg label{position:relative}.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.seg b{display:grid;place-items:center;height:44px;border-radius:99px;font-size:clamp(12.5px,3.4cqw,17px);letter-spacing:-.02em;white-space:nowrap;transition:background .2s,color .2s}.seg label:hover b{background:#fff}.seg input:checked+b{background:var(--blue);color:#fff}.seg input:focus-visible+b{box-shadow:0 0 0 3px var(--sun)}
+.tick{display:flex;align-items:center;gap:12px;padding:8px 14px;font-weight:600;font-size:16px;cursor:pointer}.tick input{width:24px;height:24px;margin:0;accent-color:var(--blue)}
+.well input[type=color]{padding:31px 16px 10px 20px;cursor:pointer}.well input[type=color]::-webkit-color-swatch-wrapper{padding:0}.well input[type=color]::-webkit-color-swatch{border:0;border-radius:99px}
+button,.button{border:0;border-radius:99px;min-height:var(--fh);padding:6px 22px;background:var(--tint);color:var(--ink);font-size:18px;line-height:1.12;letter-spacing:-.01em;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.main{background:var(--ink);color:#fff}button:disabled{opacity:.55;cursor:default}.acts{display:flex;gap:6px;flex-wrap:wrap}.acts>*{flex:1 1 auto}.acts>.main{flex-grow:3}
+@media(hover:hover){button:not(.main,:disabled):hover,.button:not(.main):hover{background:#d5ddff}.main:not(:disabled):hover{filter:brightness(1.7)}}
+/* Answers */
+.panel{margin-top:10px;padding:8px;border-radius:30px;background:#fff;color:var(--ink)}.panel:empty,.panel>:empty{display:none}.panel>.sum,.panel>.error,.panel>.quiet,.panel>p{padding:12px 16px 8px}.panel>.row{padding:6px 0 0}
+.sum{font-size:21px;line-height:1.25;letter-spacing:-.015em}.hit{border-radius:22px;background:#f3f5ff;padding:17px 20px;margin-top:6px;overflow-wrap:anywhere}.hit:first-child{margin-top:0}.hit p{margin-top:5px;font-size:17px}.hit .big{font-size:clamp(27px,2.4vw,36px);line-height:1.05;letter-spacing:-.03em;margin:2px 0 6px}.hit .row{margin-top:14px}.hit :is(button,.button){background:var(--ink);color:#fff;min-height:50px;font-size:16px}.hit .row :is(button,.button)+:is(button,.button){background:#dfe5ff;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.red,.error{color:#c01f14}.yellow{color:#8a5200}.green{color:#0a7443}.mark{display:inline-block;font:700 14px/1 Bric,system-ui;margin-bottom:8px;padding:6px 11px;border-radius:99px;background:#fff}.where{font-size:14px!important;color:#465074}
+code,pre{font:14px/1.55 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}pre{overflow-x:auto;background:#fff;border-radius:14px;padding:12px 14px;margin-top:8px;white-space:pre-wrap}.hit code{display:block;margin-top:8px}
+.made canvas{display:block;width:100%;height:auto;border-radius:22px}.made .row{padding-top:8px}.made .row>*{flex:1}
+.list h2{padding:14px 16px 10px;font-size:24px}
+/* Reading */
+.read{padding:clamp(56px,8vw,130px) var(--pad);display:grid;gap:clamp(44px,5.5vw,88px);max-width:1500px}.read section{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:14px clamp(28px,5vw,90px)}.read section>div{max-width:40em}.read p+p,.read p+ul,.read ul+p,.read .tray,.read ol+p,.read p+ol{margin-top:14px}.read :is(ul,ol){padding-left:1.15em}.read li+li{margin-top:9px}.read li::marker{color:var(--blue);font-weight:700}.read .tray{background:#e4e9ff;max-width:560px}.read .tray .well{background:#fff}.read .panel{background:#e4e9ff;max-width:560px}.read .panel .hit{background:#fff}
+.more{background:#1c39e0;color:#fff;padding:clamp(48px,6vw,96px) var(--pad)}.more ul{list-style:none;padding:0;margin-top:26px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.more a{display:grid;gap:4px;height:100%;padding:20px 18px 18px;border-radius:26px;background:#fff;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.35;transition:background .2s}.more a:hover{background:#eaeeff}.more svg{width:46px;height:46px;margin-bottom:10px}.more b{font-size:20px;letter-spacing:-.02em}
+footer{background:#1c39e0;color:#fff;padding:0 var(--pad) 44px;font-size:15px}footer div{display:flex;flex-wrap:wrap;gap:8px 24px;padding-top:26px;box-shadow:0 -2px 0 #4a63f0}footer p{margin-top:14px;opacity:.85}
+@media(min-width:2100px){body{font-size:22px}:root{--fh:78px;--fs:24px;--ls:16px}.in{width:min(34vw,860px)}.well>span{top:12px}.well :is(input:not([type=radio],[type=checkbox]),select){padding-top:28px}.seg{padding-top:38px}.seg b{height:48px;font-size:20px}button,.button{font-size:23px}.scene img{height:min(56.25vw,1500px)}.in{min-height:min(50vw,1350px)}}
+@media(min-width:1081px){.more ul:has(li:nth-child(6)){grid-template-columns:repeat(6,1fr)}}@media(max-width:1080px){.more ul{grid-template-columns:repeat(3,1fr)}}
+@media(max-aspect-ratio:1/1),(max-width:820px){.scene img{height:92vw;min-height:0;max-height:62vh;object-position:50% 42%;-webkit-mask:linear-gradient(#000 74%,transparent);mask:linear-gradient(#000 74%,transparent)}header{padding:20px var(--pad)}header svg{height:29px}.in{width:auto;min-width:0;max-width:640px;margin:0 var(--pad);padding:min(66vw,42vh) 0 52px;min-height:0}h1{font-size:clamp(36px,10.6vw,76px)}body{font-size:17px}.read section{grid-template-columns:1fr}.more ul{grid-template-columns:1fr 1fr}.more li:first-child:nth-last-child(5){grid-column:span 2}.more a{padding:16px}}
+@media(max-width:560px){.seg:has(label:nth-of-type(6)){grid-auto-flow:row;grid-template-columns:repeat(4,1fr);row-gap:2px}#result .main{flex:1 1 100%}.duo input{flex-basis:27%;width:27%!important}.duo select{padding-left:2px!important;padding-right:36px!important}}
+@media(max-width:400px){.well>span{left:16px}.well :is(input:not([type=radio],[type=checkbox]),select){padding-inline:16px 12px}.well textarea{padding-inline:16px 12px}.date:after,.duo:after{right:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}@media(forced-colors:active){.in{background:Canvas}.tray,.well,button,.panel{border:1px solid}.seg input:checked+b{forced-color-adjust:none}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://alithm.dev/#alithm","name":"Alithm","url":"https://alithm.dev/","email":"ali@alithm.dev","sameAs":["https://github.com/alithmdev"]},{"@type":"WebApplication","@id":"https://alithm.dev/small-photo#app","name":"Small Photo","url":"https://alithm.dev/small-photo","description":"Make a photo smaller than 100 KB, 200 KB, 500 KB or 1 MB, and take out the hidden location and phone details. Free, no account, nothing is uploaded.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Needs JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://alithm.dev/look/small-photo-link.jpg","publisher":{"@id":"https://alithm.dev/#alithm"},"sameAs":"https://github.com/alithmdev/small-photo"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Alithm","item":"https://alithm.dev/"},{"@type":"ListItem","position":2,"name":"Small Photo","item":"https://alithm.dev/small-photo"}]}]}</script>
 </head>
 <body>
-<header><div class="wrap">
-<a class="logo" href="https://alithm.dev/" aria-label="Alithm home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#16161a"/><path d="M18 46 32 16l14 30M24 36h16" stroke="#e8e8ea" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Alithm</a>
-<a href="https://github.com/alithmdev/small-photo" rel="noopener">Code on GitHub</a>
-</div></header>
-<main><div class="wrap">
-<h1>“File too large”? Make the photo smaller.</h1>
-<p class="lead">Pick your photos and the limit. You get smaller copies, without the hidden location and phone details.</p>
-<div class="box">
-<div class="two">
-<div><label for="limit">Fit under</label><select id="limit"><option value="100000">100 KB</option><option value="200000">200 KB</option><option value="500000">500 KB</option><option value="1000000" selected>1 MB</option><option value="2000000">2 MB</option><option value="5000000">5 MB</option><option value="own">My own number</option></select></div>
-<div id="ownbox" hidden><label for="own">Limit in KB</label><input id="own" type="number" inputmode="numeric" min="10" max="50000" value="300"></div>
+<div class="top">
+<picture class="scene"><source media="(max-aspect-ratio:1/1),(max-width:820px)" srcset="/look/small-photo-phone.webp" width="780" height="880"><img src="/look/small-photo.webp" width="1600" height="900" alt="A photo of a sunset over a lake that was pressed down to a small size." fetchpriority="high"></picture>
+<header><a href="https://alithm.dev/" aria-label="Alithm, first page"><svg viewBox="-3 -34 130 38" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0 0L14-30L28 0M6-10H22M35.4-31V0M45-20V0M57.2-27.5V-5.6C57.2-1.8 59.1 0 62.6 0M52.8-20H63.2M71.4-31V0M71.4-12.4C71.4-17 74.3-20 78.4-20C82.5-20 85.4-17 85.4-12.4V0M95.4 0V-12.4C95.4-17 98.3-20 102.4-20C106.5-20 109.4-17 109.4-12.4V0M109.4-12.4C109.4-17 112.3-20 116.4-20C120.5-20 123.4-17 123.4-12.4V0"/><path class="dot" d="M45-29.6h.01" stroke="#ffb300" stroke-width="6.4"/></svg></a><a href="https://alithm.dev/#small-photo">See it in 3D</a><a href="https://github.com/alithmdev/small-photo" rel="noopener">Code</a></header>
+<main class="in"><h1>Too big to upload? Make it fit.</h1>
+<p class="lead">Pick the limit and your photos. You get smaller copies, without the hidden location and phone details.</p>
+<div class="tray"><div class="well seg" role="radiogroup" aria-label="Fit it under"><span>Fit it under</span><label><input type="radio" name="limit" value="100000"><b>100 KB</b></label><label><input type="radio" name="limit" value="200000"><b>200 KB</b></label><label><input type="radio" name="limit" value="500000"><b>500 KB</b></label><label><input type="radio" name="limit" value="1000000" checked><b>1 MB</b></label><label><input type="radio" name="limit" value="2000000"><b>2 MB</b></label><label><input type="radio" name="limit" value="5000000"><b>5 MB</b></label><label><input type="radio" name="limit" value="own"><b>Other</b></label></div><div id="ownbox" hidden><label class="well" for="own"><span>Your limit in KB</span><input id="own" type="number" inputmode="numeric" min="10" max="50000" value="300"></label></div><button class="main" id="pick" type="button">Pick photos</button><input id="file" type="file" accept="image/*,.heic,.heif" multiple hidden aria-label="Photos"></div>
+<div class="panel" id="out" aria-live="polite"></div><div class="tray" id="allrow" hidden><button class="main" id="all" type="button">Save all</button></div><p class="quiet">Or drop them on this page. Your photos never leave your device, and the originals stay as they are.</p></main>
 </div>
-<div class="row"><button class="main" id="pick" type="button">Pick photos</button><span class="quiet">or drop them on this page</span></div>
-<input id="file" type="file" accept="image/*,.heic,.heif" multiple hidden>
+<div class="read">
+<section><h2>How to reduce the size of a photo in KB</h2><div><ol><li>Look at the limit the website gives you, like “maximum 200 KB”.</li><li>Tap that size here. If it isn’t in the row, choose Other and type it in.</li><li>Pick the photo and save the copy. It keeps the best quality that still fits.</li></ol><p>You can do many photos at once.</p></div></section>
+<section><h2>Why does it say “file too large”?</h2><div><p>A phone photo is often 3 to 10 MB. Many forms for jobs, schools, visas and insurance take far less. The picture isn’t broken. It just holds more detail than the form accepts.</p></div></section>
+<section><h2>How to remove the location from a photo</h2><div><p>Phones can write the exact place, the day and the phone model into every picture. That hidden part is called metadata, or EXIF. If you send the original file, the other person can read it.</p><p>This page shows you if a place was in there. The small copy is drawn new, so none of it comes along.</p></div></section>
+<section><h2>Good to know</h2><div><ul><li>Copies are saved as JPG. A see-through background turns white, and a moving picture becomes a still one.</li><li>iPhone photos (HEIC) open in Safari. If your browser can’t open one, the page says so.</li><li>It can’t hide what is in the picture itself, like a street sign or a face.</li></ul></div></section>
 </div>
-<p class="quiet row">It runs in this page. Your photos never leave your device, and the originals stay as they are.</p>
-<div id="out" aria-live="polite"></div>
-<div class="row" id="allrow" hidden><button class="main" id="all" type="button">Save all</button></div>
-<h2>What is hidden in a photo?</h2>
-<p>Phones can write the exact place, the day and the phone model into every picture. If you send the original file, the other person can read it. This page shows you if a place was in there. The small copy is drawn new, so none of it comes along.</p>
-<h2>Good to know</h2>
-<ul>
-<li>Copies are saved as JPG. A see-through background turns white, and a moving picture becomes a still one.</li>
-<li>iPhone photos (HEIC) open in Safari. If your browser can’t open one, the page says so.</li>
-<li>It can’t hide what is in the picture itself, like a street sign or a face.</li>
-</ul>
-</div></main>
-<footer><div class="wrap"><span>Free and open source, by Alithm.</span><a href="https://alithm.dev/#products">More tools</a><a href="https://github.com/alithmdev/small-photo/issues" rel="noopener">Report a mistake</a><a href="mailto:ali@alithm.dev?subject=small-photo">Email us</a><a href="https://alithm.dev/privacy">Privacy</a></div></footer>
+<nav class="more" aria-label="More free apps"><h2>Five more, just as free</h2><ul><li><a href="https://alithm.dev/scam-check"><svg viewBox="0 0 11 11" stroke-width=".94" stroke-linecap="round" fill="none" aria-hidden="true"><path stroke="#2747ff" d="M1.5 1.5h0M2.5 1.5h0M3.5 1.5h0M4.5 1.5h0M5.5 1.5h0M6.5 1.5h0M7.5 1.5h0M8.5 1.5h0M9.5 1.5h0M0.5 2.5h0M10.5 2.5h0M0.5 3.5h0M10.5 3.5h0M0.5 4.5h0M10.5 4.5h0M0.5 5.5h0M10.5 5.5h0M0.5 6.5h0M10.5 6.5h0M1.5 7.5h0M2.5 7.5h0M3.5 7.5h0M4.5 7.5h0M5.5 7.5h0M6.5 7.5h0M7.5 7.5h0M8.5 7.5h0M9.5 7.5h0M2.5 8.5h0M3.5 8.5h0M2.5 9.5h0"/><path stroke="#b9c5ff" d="M2.5 3.5h0M3.5 3.5h0M4.5 3.5h0M5.5 3.5h0M6.5 3.5h0M7.5 3.5h0M8.5 3.5h0"/><path stroke="#ff4a2b" d="M2.5 5.5h0M3.5 5.5h0M4.5 5.5h0M5.5 5.5h0M6.5 5.5h0M7.5 5.5h0M8.5 5.5h0"/></svg><b>Scam Check</b>Is this text a scam?</a></li><li><a href="https://alithm.dev/cancel-by"><svg viewBox="0 0 11 11" stroke-width=".94" stroke-linecap="round" fill="none" aria-hidden="true"><path stroke="#2747ff" d="M2.5 1.5h0M8.5 1.5h0M0.5 2.5h0M1.5 2.5h0M2.5 2.5h0M3.5 2.5h0M4.5 2.5h0M5.5 2.5h0M6.5 2.5h0M7.5 2.5h0M8.5 2.5h0M9.5 2.5h0M10.5 2.5h0M0.5 3.5h0M1.5 3.5h0M2.5 3.5h0M3.5 3.5h0M4.5 3.5h0M5.5 3.5h0M6.5 3.5h0M7.5 3.5h0M8.5 3.5h0M9.5 3.5h0M10.5 3.5h0"/><path stroke="#b9c5ff" d="M0.5 5.5h0M1.5 5.5h0M3.5 5.5h0M4.5 5.5h0M6.5 5.5h0M7.5 5.5h0M9.5 5.5h0M10.5 5.5h0M0.5 6.5h0M1.5 6.5h0M3.5 6.5h0M4.5 6.5h0M6.5 6.5h0M7.5 6.5h0M9.5 6.5h0M10.5 6.5h0M0.5 8.5h0M1.5 8.5h0M9.5 8.5h0M10.5 8.5h0M0.5 9.5h0M1.5 9.5h0M9.5 9.5h0M10.5 9.5h0"/><path stroke="#ffb300" d="M3.5 8.5h0M4.5 8.5h0M3.5 9.5h0M4.5 9.5h0"/><path stroke="#ff4a2b" d="M6.5 8.5h0M7.5 8.5h0M6.5 9.5h0M7.5 9.5h0"/></svg><b>Cancel By</b>The last safe day</a></li><li><a href="https://alithm.dev/forever-qr"><svg viewBox="0 0 11 11" stroke-width=".94" stroke-linecap="round" fill="none" aria-hidden="true"><path stroke="#2747ff" d="M0.5 0.5h0M1.5 0.5h0M2.5 0.5h0M3.5 0.5h0M5.5 0.5h0M7.5 0.5h0M8.5 0.5h0M9.5 0.5h0M10.5 0.5h0M0.5 1.5h0M3.5 1.5h0M5.5 1.5h0M6.5 1.5h0M7.5 1.5h0M10.5 1.5h0M0.5 2.5h0M3.5 2.5h0M7.5 2.5h0M10.5 2.5h0M0.5 3.5h0M1.5 3.5h0M2.5 3.5h0M3.5 3.5h0M5.5 3.5h0M7.5 3.5h0M8.5 3.5h0M9.5 3.5h0M10.5 3.5h0M4.5 4.5h0M5.5 4.5h0M0.5 5.5h0M2.5 5.5h0M3.5 5.5h0M7.5 5.5h0M9.5 5.5h0M10.5 5.5h0M5.5 6.5h0M6.5 6.5h0M9.5 6.5h0M0.5 7.5h0M1.5 7.5h0M2.5 7.5h0M3.5 7.5h0M5.5 7.5h0M7.5 7.5h0M8.5 7.5h0M10.5 7.5h0M0.5 8.5h0M3.5 8.5h0M6.5 8.5h0M8.5 8.5h0M0.5 9.5h0M3.5 9.5h0M5.5 9.5h0M6.5 9.5h0M9.5 9.5h0M10.5 9.5h0M0.5 10.5h0M1.5 10.5h0M2.5 10.5h0M3.5 10.5h0M5.5 10.5h0M7.5 10.5h0M8.5 10.5h0M10.5 10.5h0"/><path stroke="#ffb300" d="M6.5 5.5h0"/></svg><b>Forever QR</b>It never expires</a></li><li><a href="https://alithm.dev/site-check"><svg viewBox="0 0 11 11" stroke-width=".94" stroke-linecap="round" fill="none" aria-hidden="true"><path stroke="#2747ff" d="M0.5 1h0M1.5 1h0M2.5 1h0M3.5 1h0M4.5 1h0M5.5 1h0M6.5 1h0M7.5 1h0M8.5 1h0M9.5 1h0M10.5 1h0M0.5 2h0M2.5 2h0M4.5 2h0M10.5 2h0M0.5 3h0M1.5 3h0M2.5 3h0M3.5 3h0M4.5 3h0M5.5 3h0M6.5 3h0M7.5 3h0M8.5 3h0M9.5 3h0M10.5 3h0M0.5 4h0M10.5 4h0M0.5 5h0M10.5 5h0M0.5 6h0M10.5 6h0M0.5 7h0M10.5 7h0M0.5 8h0M10.5 8h0M0.5 9h0M1.5 9h0M2.5 9h0M3.5 9h0M10.5 9h0"/><path stroke="#ff4a2b" d="M1.5 2h0M5.5 8h0M6.5 8h0M7.5 8h0M8.5 8h0M5.5 9h0M6.5 9h0M7.5 9h0M8.5 9h0M5.5 10h0M6.5 10h0M7.5 10h0M8.5 10h0"/><path stroke="#ffb300" d="M3.5 2h0"/><path stroke="#b9c5ff" d="M2.5 5h0M3.5 5h0M4.5 5h0M5.5 5h0M6.5 5h0M7.5 5h0"/></svg><b>Site Check</b>What’s broken?</a></li><li><a href="https://alithm.dev/fake-green"><svg viewBox="0 0 11 11" stroke-width=".94" stroke-linecap="round" fill="none" aria-hidden="true"><path stroke="#19c37d" d="M0.5 0.5h0M1.5 0.5h0M2.5 0.5h0M4.5 0.5h0M5.5 0.5h0M6.5 0.5h0M8.5 0.5h0M9.5 0.5h0M10.5 0.5h0M0.5 1.5h0M1.5 1.5h0M2.5 1.5h0M4.5 1.5h0M5.5 1.5h0M6.5 1.5h0M8.5 1.5h0M9.5 1.5h0M10.5 1.5h0M0.5 2.5h0M1.5 2.5h0M2.5 2.5h0M4.5 2.5h0M5.5 2.5h0M6.5 2.5h0M8.5 2.5h0M9.5 2.5h0M10.5 2.5h0M0.5 4.5h0M1.5 4.5h0M2.5 4.5h0M8.5 4.5h0M9.5 4.5h0M10.5 4.5h0M0.5 5.5h0M1.5 5.5h0M2.5 5.5h0M8.5 5.5h0M9.5 5.5h0M10.5 5.5h0M0.5 6.5h0M1.5 6.5h0M2.5 6.5h0M8.5 6.5h0M9.5 6.5h0M10.5 6.5h0M0.5 8.5h0M1.5 8.5h0M2.5 8.5h0M4.5 8.5h0M5.5 8.5h0M6.5 8.5h0M8.5 8.5h0M9.5 8.5h0M10.5 8.5h0M0.5 9.5h0M1.5 9.5h0M2.5 9.5h0M4.5 9.5h0M5.5 9.5h0M6.5 9.5h0M8.5 9.5h0M9.5 9.5h0M10.5 9.5h0M0.5 10.5h0M1.5 10.5h0M2.5 10.5h0M4.5 10.5h0M5.5 10.5h0M6.5 10.5h0M8.5 10.5h0M9.5 10.5h0M10.5 10.5h0"/><path stroke="#ff4a2b" d="M4.5 4.5h0M5.5 4.5h0M6.5 4.5h0M4.5 5.5h0M5.5 5.5h0M6.5 5.5h0M4.5 6.5h0M5.5 6.5h0M6.5 6.5h0"/></svg><b>Fake Green</b>Did your AI cheat?</a></li></ul></nav>
+<footer><div><a href="https://github.com/alithmdev/small-photo/issues" rel="noopener">Report a mistake</a><a href="mailto:ali@alithm.dev?subject=small-photo">Email us</a><a href="https://github.com/alithmdev/ideas" rel="noopener">Vote on the next app</a><a href="https://alithm.dev/privacy">Privacy</a></div><p>Free and open source, by Alithm. Alithm is a brand of AI Dynasty Capital, a sole proprietorship in Fort Worth, Texas.</p></footer>
 <script type="module">// Reads what is hidden inside a photo, and finds the best quality that still fits under a size.
 // Pure functions: no network, no dependencies. The page does the drawing, this does the deciding.
 
@@ -216,8 +211,9 @@ const el = (tag, words, cls) => { const e = document.createElement(tag); if (wor
 
 const done = [], used = new Set()
 let busy = false
+const size = () => document.querySelector('[name=limit]:checked').value
 const limit = () => {
-  if ($('limit').value !== 'own') return Number($('limit').value)
+  if (size() !== 'own') return Number(size())
   const kb = Math.round(Number($('own').value))
   if (!(kb >= 10 && kb <= 50_000)) throw new Error('The limit has to be between 10 and 50,000 KB')
   return kb * 1000
@@ -288,7 +284,7 @@ async function work(files) {
 
 $('pick').addEventListener('click', () => $('file').click())
 $('file').addEventListener('change', async e => { await work(e.target.files); e.target.value = '' })
-$('limit').addEventListener('change', () => { $('ownbox').hidden = $('limit').value !== 'own' })
+for (const r of document.querySelectorAll('[name=limit]')) r.addEventListener('change', () => { $('ownbox').hidden = size() !== 'own' })
 $('all').addEventListener('click', async () => { for (const d of done) { save(d.file, d.name); await new Promise(r => setTimeout(r, 350)) } })
 document.addEventListener('dragover', e => e.preventDefault())
 document.addEventListener('drop', e => { e.preventDefault(); if (e.dataTransfer.files.length) work(e.dataTransfer.files) })</script>
