@@ -35,11 +35,15 @@ async function one(file, most, box) {
       }
       canvas.toBlob(b => b ? good(b) : bad(new Error('This photo is too big for this browser')), 'image/jpeg', q)
     })
-    const r = await fitUnder(make, { width: photo.img.naturalWidth, height: photo.img.naturalHeight, most })
+    const size = { width: photo.img.naturalWidth, height: photo.img.naturalHeight }
+    let r = await fitUnder(make, { ...size, most })
+    // A photo that already fits shouldn't come back bigger, unless it would have to lose pixels for it.
+    if (r.file.size > file.size) { const t = await fitUnder(make, { ...size, most: file.size, worst: 0.6 }); if (!t.tooBig && t.width === r.width) r = t }
     const left = readHidden(new Uint8Array(await r.file.arrayBuffer())), name = newName(file.name, used)
     if (left.place || left.camera) throw new Error('The hidden details could not be taken out')
     done.push({ file: r.file, name })
-    box.append(el('p', `${showSize(file.size)} became ${showSize(r.file.size)}, ${r.width} × ${r.height} pixels.`))
+    box.append(el('p', `${file.size <= most && r.file.size >= file.size * 0.97 ? `It already fit. The copy is ${showSize(r.file.size)}` : `${showSize(file.size)} became ${showSize(r.file.size)}`}, ${r.width} × ${r.height} pixels.`))
+    if (kindOfPhoto(bytes) === 'gif') box.append(el('p', 'If this one moves, the copy doesn’t. It only keeps the first picture.', 'yellow'))
     if (r.tooBig) box.append(el('p', 'It can’t get under your limit and still be a picture. This is the smallest one.', 'yellow'))
     box.append(el('p', hidden.place ? `The exact place was in it (${hidden.place.lat.toFixed(4)}, ${hidden.place.lon.toFixed(4)}). It’s gone from the copy.` : 'No place was hidden in it.', hidden.place ? 'yellow' : ''))
     const more = [hidden.taken && `the day (${hidden.taken})`, hidden.camera && `the camera (${hidden.camera})`].filter(Boolean)

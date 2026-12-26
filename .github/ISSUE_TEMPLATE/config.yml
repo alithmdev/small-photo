@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Write an email instead
+    url: https://alithm.dev/#contact
+    about: No GitHub account needed.
+  - name: Suggest a new tool
+    url: https://github.com/alithmdev/ideas/discussions/categories/ideas
+    about: Vote for the next one or add your own.
