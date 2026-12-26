@@ -1,0 +1,39 @@
+{
+  "name": "small-photo",
+  "version": "0.1.0",
+  "description": "Make photos fit under a size limit and take out the hidden location. Runs in your browser, nothing is uploaded.",
+  "license": "MIT",
+  "author": "Ali Ibrahim (https://alithm.dev)",
+  "type": "module",
+  "private": true,
+  "exports": "./src/core.mjs",
+  "files": [
+    "src",
+    "index.html",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "build": "node build.mjs"
+  },
+  "keywords": [
+    "image-compression",
+    "exif",
+    "gps",
+    "privacy",
+    "photo",
+    "resize",
+    "offline",
+    "metadata"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alithmdev/small-photo.git"
+  },
+  "homepage": "https://alithm.dev/small-photo"
+}
