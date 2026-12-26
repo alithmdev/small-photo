@@ -1,0 +1,78 @@
+import { fitUnder, kindOfPhoto, newName, readHidden, showSize } from '../src/core.mjs'
+const $ = id => document.getElementById(id)
+const el = (tag, words, cls) => { const e = document.createElement(tag); if (words) e.textContent = words; if (cls) e.className = cls; return e }
+
+const done = [], used = new Set()
+let busy = false
+const limit = () => {
+  if ($('limit').value !== 'own') return Number($('limit').value)
+  const kb = Math.round(Number($('own').value))
+  if (!(kb >= 10 && kb <= 50_000)) throw new Error('The limit has to be between 10 and 50,000 KB')
+  return kb * 1000
+}
+const save = (file, name) => { const a = document.createElement('a'), url = URL.createObjectURL(file); a.href = url; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 30_000) }
+
+/** The browser turns the picture the right way up while it opens it. */
+async function openPhoto(file) {
+  const url = URL.createObjectURL(file), img = new Image()
+  img.src = url
+  try { await img.decode(); if (!img.naturalWidth) throw new Error('empty'); return { img, free: () => URL.revokeObjectURL(url) } } catch (e) { URL.revokeObjectURL(url); throw e }
+}
+
+async function one(file, most, box) {
+  const bytes = new Uint8Array(await file.arrayBuffer()), hidden = readHidden(bytes)
+  let photo
+  try { photo = await openPhoto(file) } catch {
+    const why = kindOfPhoto(bytes) === 'heic' ? 'This browser can’t open iPhone HEIC photos. Open this page in Safari, or send the photo to yourself as “Most Compatible”.' : 'This file could not be opened as a photo.'
+    box.append(el('p', why, 'error')); return
+  }
+  try {
+    const canvas = document.createElement('canvas'), pen = canvas.getContext('2d')
+    const make = (w, h, q) => new Promise((good, bad) => {
+      if (canvas.width !== w || canvas.height !== h || !make.ready) {
+        canvas.width = w; canvas.height = h; make.ready = true
+        pen.fillStyle = '#fff'; pen.fillRect(0, 0, w, h); pen.imageSmoothingQuality = 'high'; pen.drawImage(photo.img, 0, 0, w, h)
+      }
+      canvas.toBlob(b => b ? good(b) : bad(new Error('This photo is too big for this browser')), 'image/jpeg', q)
+    })
+    const r = await fitUnder(make, { width: photo.img.naturalWidth, height: photo.img.naturalHeight, most })
+    const left = readHidden(new Uint8Array(await r.file.arrayBuffer())), name = newName(file.name, used)
+    if (left.place || left.camera) throw new Error('The hidden details could not be taken out')
+    done.push({ file: r.file, name })
+    box.append(el('p', `${showSize(file.size)} became ${showSize(r.file.size)}, ${r.width} × ${r.height} pixels.`))
+    if (r.tooBig) box.append(el('p', 'It can’t get under your limit and still be a picture. This is the smallest one.', 'yellow'))
+    box.append(el('p', hidden.place ? `The exact place was in it (${hidden.place.lat.toFixed(4)}, ${hidden.place.lon.toFixed(4)}). It’s gone from the copy.` : 'No place was hidden in it.', hidden.place ? 'yellow' : ''))
+    const more = [hidden.taken && `the day (${hidden.taken})`, hidden.camera && `the camera (${hidden.camera})`].filter(Boolean)
+    if (more.length) box.append(el('p', `Also left out: ${more.join(' and ')}.`))
+    const row = el('div', '', 'row'), b = el('button', 'Save the small copy', 'main'); b.type = 'button'
+    b.addEventListener('click', () => save(r.file, name)); row.append(b)
+    const share = new File([r.file], name, { type: 'image/jpeg' })
+    if (navigator.canShare?.({ files: [share] }) && matchMedia('(pointer: coarse)').matches) { const s = el('button', 'Send it'); s.type = 'button'; s.addEventListener('click', () => navigator.share({ files: [share] }).catch(() => {})); row.append(s) }
+    box.append(row)
+    canvas.width = canvas.height = 1
+  } catch (e) { box.append(el('p', e.message, 'error')) } finally { photo.free() }
+}
+
+async function work(files) {
+  files = [...files]
+  if (busy || !files.length) return
+  let most
+  try { most = limit() } catch (e) { $('out').replaceChildren(el('p', e.message, 'error sum')); return }
+  busy = true; $('pick').disabled = true; done.length = 0; used.clear(); $('allrow').hidden = true
+  const out = $('out'); out.replaceChildren(el('p', '', 'sum'))
+  // One after another, because a phone runs out of memory with many big photos at once.
+  for (const [i, f] of files.entries()) {
+    out.firstChild.textContent = files.length > 1 ? `Photo ${i + 1} of ${files.length}…` : 'Making it smaller…'
+    const box = el('div', '', 'hit'); box.append(el('h3', f.name)); out.append(box)
+    await one(f, most, box)
+  }
+  out.firstChild.textContent = done.length === files.length ? 'Done' : `Done, ${files.length - done.length} could not be made`
+  $('allrow').hidden = done.length < 2; busy = false; $('pick').disabled = false
+}
+
+$('pick').addEventListener('click', () => $('file').click())
+$('file').addEventListener('change', async e => { await work(e.target.files); e.target.value = '' })
+$('limit').addEventListener('change', () => { $('ownbox').hidden = $('limit').value !== 'own' })
+$('all').addEventListener('click', async () => { for (const d of done) { save(d.file, d.name); await new Promise(r => setTimeout(r, 350)) } })
+document.addEventListener('dragover', e => e.preventDefault())
+document.addEventListener('drop', e => { e.preventDefault(); if (e.dataTransfer.files.length) work(e.dataTransfer.files) })

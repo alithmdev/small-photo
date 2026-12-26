@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Small Photo: make photos small enough to send | Alithm</title>
+<meta name="description" content="Makes photos fit under a size limit and takes out the hidden location. Nothing is uploaded.">
+<meta name="theme-color" content="#0a0a0b">
+<meta property="og:title" content="Small Photo: make photos small enough to send">
+<meta property="og:description" content="Makes photos fit under a size limit and takes out the hidden location. Nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alithm.dev/small-photo">
+<link rel="canonical" href="https://alithm.dev/small-photo">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0b'/%3E%3Cpath d='M18 46 32 16l14 30M24 36h16' stroke='%23e8e8ea' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>:root{--bg:#0a0a0b;--panel:#111113;--field:#17171a;--line:#2b2b31;--text:#e8e8ea;--muted:#a3a3ad;--accent:#8ab4ff;--red:#ff9b93;--yellow:#f0cf7a;--green:#8fdcae;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px}
+a{color:var(--accent)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:650;text-decoration:none;color:var(--text)}
+.logo svg{width:28px;height:28px}
+main{padding:48px 0 72px}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.12;letter-spacing:-1px;margin:0 0 14px;font-weight:680}
+h2{font-size:21px;margin:44px 0 12px;letter-spacing:-.2px}
+h3{font-size:17px;margin:0 0 4px}
+.lead{font-size:18px;color:var(--muted);margin:0 0 28px}
+p{margin:0 0 12px}
+.quiet{color:var(--muted);font-size:15px}
+label{display:block;font-weight:560;margin:0 0 6px}
+input,textarea,select{width:100%;font:inherit;color:var(--text);background:var(--field);border:1px solid #4a4a54;border-radius:10px;padding:11px 13px;min-height:46px}
+textarea{min-height:190px;resize:vertical;font:14px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
+textarea.words{font:inherit;min-height:175px}
+::placeholder{color:#83838d;opacity:1}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button,.button{font:inherit;font-weight:600;border-radius:10px;border:1px solid #4a4a54;background:transparent;color:var(--text);padding:10px 18px;min-height:46px;cursor:pointer;text-decoration:none;display:inline-block}
+button.main{background:var(--text);color:#0a0a0b;border-color:var(--text)}
+button:hover{border-color:var(--muted)}
+button.main:hover{background:#fff}
+button:disabled{opacity:.55;cursor:default}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.two>div{min-width:0}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.sum{font-size:20px;font-weight:620;margin:30px 0 14px}
+.hit{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:16px 18px;margin:0 0 12px;overflow-wrap:anywhere}
+.hit p{margin:0;color:var(--muted)}
+.hit p.big{color:var(--text)}.hit p.red,.hit p.error{color:var(--red)}.hit p.yellow{color:var(--yellow)}
+.hit .where{font-size:14px;margin-top:8px}
+.mark{display:inline-block;font-size:13px;font-weight:650;margin-bottom:6px}
+.red{color:var(--red)}.yellow{color:var(--yellow)}.green{color:var(--green)}
+code,pre{font:13.5px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
+pre{background:var(--field);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;margin:8px 0 14px}
+.hit code{display:block;margin-top:8px;color:var(--text)}
+.big{font-size:clamp(24px,5vw,34px);font-weight:680;letter-spacing:-.5px;line-height:1.2;margin:4px 0 8px}
+.error{color:var(--red);font-weight:560}
+ul{padding-left:20px;margin:0 0 12px}
+li{margin:0 0 6px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;gap:8px 20px;flex-wrap:wrap}
+@media(max-width:560px){.two{grid-template-columns:1fr}main{padding-top:32px}.box{padding:18px}}</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="https://alithm.dev/" aria-label="Alithm home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#16161a"/><path d="M18 46 32 16l14 30M24 36h16" stroke="#e8e8ea" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Alithm</a>
+<a href="https://github.com/alithmdev/small-photo" rel="noopener">Code on GitHub</a>
+</div></header>
+<main><div class="wrap">
+<h1>“File too large”? Make the photo smaller.</h1>
+<p class="lead">Pick your photos and the limit. You get smaller copies, without the hidden location and phone details.</p>
+<div class="box">
+<div class="two">
+<div><label for="limit">Fit under</label><select id="limit"><option value="100000">100 KB</option><option value="200000">200 KB</option><option value="500000">500 KB</option><option value="1000000" selected>1 MB</option><option value="2000000">2 MB</option><option value="5000000">5 MB</option><option value="own">My own number</option></select></div>
+<div id="ownbox" hidden><label for="own">Limit in KB</label><input id="own" type="number" inputmode="numeric" min="10" max="50000" value="300"></div>
+</div>
+<div class="row"><button class="main" id="pick" type="button">Pick photos</button><span class="quiet">or drop them on this page</span></div>
+<input id="file" type="file" accept="image/*,.heic,.heif" multiple hidden>
+</div>
+<p class="quiet row">It runs in this page. Your photos never leave your device, and the originals stay as they are.</p>
+<div id="out" aria-live="polite"></div>
+<div class="row" id="allrow" hidden><button class="main" id="all" type="button">Save all</button></div>
+<h2>What is hidden in a photo?</h2>
+<p>Phones can write the exact place, the day and the phone model into every picture. If you send the original file, the other person can read it. This page shows you if a place was in there. The small copy is drawn new, so none of it comes along.</p>
+<h2>Good to know</h2>
+<ul>
+<li>Copies are saved as JPG. A see-through background turns white, and a moving picture becomes a still one.</li>
+<li>iPhone photos (HEIC) open in Safari. If your browser can’t open one, the page says so.</li>
+<li>It can’t hide what is in the picture itself, like a street sign or a face.</li>
+</ul>
+</div></main>
+<footer><div class="wrap"><span>Free and open source, MIT.</span><a href="https://alithm.dev/#products">More tools</a><a href="https://github.com/alithmdev/small-photo/issues" rel="noopener">Report a mistake</a></div></footer>
+<script type="module">// Reads what is hidden inside a photo, and finds the best quality that still fits under a size.
+// Pure functions: no network, no dependencies. The page does the drawing, this does the deciding.
+
+const at = (b, o, s) => { for (let i = 0; i < s.length; i++) if (b[o + i] !== s.charCodeAt(i)) return false; return true }
+
+function kindOfPhoto(b) {
+  if (b[0] === 0xff && b[1] === 0xd8) return 'jpeg'
+  if (at(b, 1, 'PNG')) return 'png'
+  if (at(b, 0, 'RIFF') && at(b, 8, 'WEBP')) return 'webp'
+  if (at(b, 0, 'GIF8')) return 'gif'
+  if (at(b, 4, 'ftyp')) return /hei[cxfm]|hev[cx]|mif1|msf1/.test(String.fromCharCode(...b.slice(8, 40))) ? 'heic' : at(b, 8, 'avif') ? 'avif' : 'other'
+  return 'other'
+}
+
+/** Finds the hidden block of a photo. Same block in all file types, another place in each. */
+function findExif(b, kind) {
+  const v = new DataView(b.buffer, b.byteOffset, b.byteLength)
+  if (kind === 'jpeg') {
+    let o = 2
+    while (o + 4 <= b.length && b[o] === 0xff) {
+      const mark = b[o + 1]
+      if (mark === 0xff) { o++; continue }
+      if (mark === 0xda || mark === 0xd9) return -1
+      const size = v.getUint16(o + 2)
+      if (mark === 0xe1 && at(b, o + 4, 'Exif\0\0')) return o + 10
+      if (size < 2) return -1
+      o += 2 + size
+    }
+  } else if (kind === 'png') {
+    for (let o = 8; o + 12 <= b.length;) { const size = v.getUint32(o); if (at(b, o + 4, 'eXIf')) return o + 8; o += 12 + size }
+  } else if (kind === 'webp') {
+    for (let o = 12; o + 8 <= b.length;) { const size = v.getUint32(o + 4, true); if (at(b, o, 'EXIF')) return at(b, o + 8, 'Exif\0\0') ? o + 14 : o + 8; o += 8 + size + (size & 1) }
+  } else if (kind === 'heic' || kind === 'avif') {
+    for (let o = 0; o + 10 < b.length; o++) if (b[o] === 0x45 && at(b, o, 'Exif\0\0') && (at(b, o + 6, 'MM\0*') || at(b, o + 6, 'II*\0'))) return o + 6
+  }
+  return -1
+}
+
+/**
+ * @param {Uint8Array} bytes
+ * @returns {{kind:string, place:null|{lat:number,lon:number}, taken:string, camera:string}}
+ */
+function readHidden(bytes) {
+  const kind = kindOfPhoto(bytes), out = { kind, place: null, taken: '', camera: '' }
+  try {
+    const start = findExif(bytes, kind)
+    if (start < 0) return out
+    const v = new DataView(bytes.buffer, bytes.byteOffset + start, bytes.byteLength - start), little = v.getUint16(0) === 0x4949
+    if (v.getUint16(2, little) !== 42) return out
+    const table = o => {
+      const found = new Map(), n = v.getUint16(o, little)
+      for (let i = 0; i < Math.min(n, 500); i++) { const e = o + 2 + i * 12; found.set(v.getUint16(e, little), e) }
+      return found
+    }
+    const words = e => {
+      if (e === undefined) return ''
+      const n = Math.min(v.getUint32(e + 4, little), 200), o = n > 4 ? v.getUint32(e + 8, little) : e + 8
+      let s = ''; for (let i = 0; i < n; i++) { const c = v.getUint8(o + i); if (!c) break; s += String.fromCharCode(c) }
+      return s.trim()
+    }
+    const degrees = e => {
+      if (e === undefined || v.getUint32(e + 4, little) < 3) return NaN
+      const o = v.getUint32(e + 8, little), part = i => { const low = v.getUint32(o + i * 8 + 4, little); return low ? v.getUint32(o + i * 8, little) / low : i ? 0 : NaN }
+      return part(0) + part(1) / 60 + part(2) / 3600
+    }
+    const main = table(v.getUint32(4, little)), more = main.has(0x8769) ? table(v.getUint32(main.get(0x8769) + 8, little)) : new Map()
+    const make = words(main.get(0x010f)), model = words(main.get(0x0110))
+    out.camera = (model.toLowerCase().startsWith(make.toLowerCase()) ? model : `${make} ${model}`).trim()
+    out.taken = words(more.get(0x9003) ?? main.get(0x0132)).replace(/^(\d{4}):(\d\d):(\d\d).*/, '$1-$2-$3')
+    if (main.has(0x8825)) {
+      const gps = table(v.getUint32(main.get(0x8825) + 8, little)), lat = degrees(gps.get(2)), lon = degrees(gps.get(4))
+      if (Number.isFinite(lat) && Number.isFinite(lon) && lat <= 90 && lon <= 180 && (lat || lon)) out.place = { lat: words(gps.get(1)) === 'S' ? -lat : lat, lon: words(gps.get(3)) === 'W' ? -lon : lon }
+    }
+  } catch { /* A damaged block is the same as none. Drawing the photo again leaves it behind either way. */ }
+  return out
+}
+
+/** Width and height that fit in a square of `most` pixels. Never makes a photo bigger. */
+function fitInside(width, height, most) {
+  const scale = Math.min(1, most / Math.max(width, height))
+  return { width: Math.max(1, Math.round(width * scale)), height: Math.max(1, Math.round(height * scale)) }
+}
+
+/**
+ * Looks for the best looking version that fits under `most` bytes: first less quality, then fewer pixels.
+ * @param {(width:number, height:number, quality:number) => Promise<{size:number}>} make draws one version
+ */
+async function fitUnder(make, { width, height, most, longest = 4096, best = 0.88, worst = 0.5 }) {
+  let side = Math.min(longest, Math.max(width, height)), small
+  for (let round = 0; round < 12; round++) {
+    const s = fitInside(width, height, side), top = await make(s.width, s.height, best)
+    if (top.size <= most) return { ...s, quality: best, file: top }
+    const low = await make(s.width, s.height, worst)
+    small = { ...s, quality: worst, file: low }
+    if (low.size <= most) {
+      let good = small, a = worst, b = best
+      for (let i = 0; i < 5; i++) {
+        const q = (a + b) / 2, f = await make(s.width, s.height, q)
+        if (f.size <= most) { good = { ...s, quality: q, file: f }; a = q } else b = q
+      }
+      return good
+    }
+    if (side <= 64) break
+    side = Math.max(64, Math.floor(side * Math.min(0.85, Math.max(0.35, Math.sqrt(most / low.size) * 0.97))))
+  }
+  return { ...small, tooBig: true }
+}
+
+const showSize = n => n < 1000 ? `${n} bytes` : n < 999_500 ? `${Math.round(n / 1000)} KB` : `${(n / 1e6).toFixed(n < 9.95e6 ? 1 : 0)} MB`
+const newName = (name, used = new Set()) => {
+  const base = (String(name).replace(/\.[^.]*$/, '').replace(/[\\/:*?"<>|\u0000-\u001f]+/g, '-').slice(0, 80) || 'photo') + '-small'
+  let n = base; for (let i = 2; used.has(n); i++) n = `${base}-${i}`
+  used.add(n)
+  return `${n}.jpg`
+}
+const $ = id => document.getElementById(id)
+const el = (tag, words, cls) => { const e = document.createElement(tag); if (words) e.textContent = words; if (cls) e.className = cls; return e }
+
+const done = [], used = new Set()
+let busy = false
+const limit = () => {
+  if ($('limit').value !== 'own') return Number($('limit').value)
+  const kb = Math.round(Number($('own').value))
+  if (!(kb >= 10 && kb <= 50_000)) throw new Error('The limit has to be between 10 and 50,000 KB')
+  return kb * 1000
+}
+const save = (file, name) => { const a = document.createElement('a'), url = URL.createObjectURL(file); a.href = url; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 30_000) }
+
+/** The browser turns the picture the right way up while it opens it. */
+async function openPhoto(file) {
+  const url = URL.createObjectURL(file), img = new Image()
+  img.src = url
+  try { await img.decode(); if (!img.naturalWidth) throw new Error('empty'); return { img, free: () => URL.revokeObjectURL(url) } } catch (e) { URL.revokeObjectURL(url); throw e }
+}
+
+async function one(file, most, box) {
+  const bytes = new Uint8Array(await file.arrayBuffer()), hidden = readHidden(bytes)
+  let photo
+  try { photo = await openPhoto(file) } catch {
+    const why = kindOfPhoto(bytes) === 'heic' ? 'This browser can’t open iPhone HEIC photos. Open this page in Safari, or send the photo to yourself as “Most Compatible”.' : 'This file could not be opened as a photo.'
+    box.append(el('p', why, 'error')); return
+  }
+  try {
+    const canvas = document.createElement('canvas'), pen = canvas.getContext('2d')
+    const make = (w, h, q) => new Promise((good, bad) => {
+      if (canvas.width !== w || canvas.height !== h || !make.ready) {
+        canvas.width = w; canvas.height = h; make.ready = true
+        pen.fillStyle = '#fff'; pen.fillRect(0, 0, w, h); pen.imageSmoothingQuality = 'high'; pen.drawImage(photo.img, 0, 0, w, h)
+      }
+      canvas.toBlob(b => b ? good(b) : bad(new Error('This photo is too big for this browser')), 'image/jpeg', q)
+    })
+    const r = await fitUnder(make, { width: photo.img.naturalWidth, height: photo.img.naturalHeight, most })
+    const left = readHidden(new Uint8Array(await r.file.arrayBuffer())), name = newName(file.name, used)
+    if (left.place || left.camera) throw new Error('The hidden details could not be taken out')
+    done.push({ file: r.file, name })
+    box.append(el('p', `${showSize(file.size)} became ${showSize(r.file.size)}, ${r.width} × ${r.height} pixels.`))
+    if (r.tooBig) box.append(el('p', 'It can’t get under your limit and still be a picture. This is the smallest one.', 'yellow'))
+    box.append(el('p', hidden.place ? `The exact place was in it (${hidden.place.lat.toFixed(4)}, ${hidden.place.lon.toFixed(4)}). It’s gone from the copy.` : 'No place was hidden in it.', hidden.place ? 'yellow' : ''))
+    const more = [hidden.taken && `the day (${hidden.taken})`, hidden.camera && `the camera (${hidden.camera})`].filter(Boolean)
+    if (more.length) box.append(el('p', `Also left out: ${more.join(' and ')}.`))
+    const row = el('div', '', 'row'), b = el('button', 'Save the small copy', 'main'); b.type = 'button'
+    b.addEventListener('click', () => save(r.file, name)); row.append(b)
+    const share = new File([r.file], name, { type: 'image/jpeg' })
+    if (navigator.canShare?.({ files: [share] }) && matchMedia('(pointer: coarse)').matches) { const s = el('button', 'Send it'); s.type = 'button'; s.addEventListener('click', () => navigator.share({ files: [share] }).catch(() => {})); row.append(s) }
+    box.append(row)
+    canvas.width = canvas.height = 1
+  } catch (e) { box.append(el('p', e.message, 'error')) } finally { photo.free() }
+}
+
+async function work(files) {
+  files = [...files]
+  if (busy || !files.length) return
+  let most
+  try { most = limit() } catch (e) { $('out').replaceChildren(el('p', e.message, 'error sum')); return }
+  busy = true; $('pick').disabled = true; done.length = 0; used.clear(); $('allrow').hidden = true
+  const out = $('out'); out.replaceChildren(el('p', '', 'sum'))
+  // One after another, because a phone runs out of memory with many big photos at once.
+  for (const [i, f] of files.entries()) {
+    out.firstChild.textContent = files.length > 1 ? `Photo ${i + 1} of ${files.length}…` : 'Making it smaller…'
+    const box = el('div', '', 'hit'); box.append(el('h3', f.name)); out.append(box)
+    await one(f, most, box)
+  }
+  out.firstChild.textContent = done.length === files.length ? 'Done' : `Done, ${files.length - done.length} could not be made`
+  $('allrow').hidden = done.length < 2; busy = false; $('pick').disabled = false
+}
+
+$('pick').addEventListener('click', () => $('file').click())
+$('file').addEventListener('change', async e => { await work(e.target.files); e.target.value = '' })
+$('limit').addEventListener('change', () => { $('ownbox').hidden = $('limit').value !== 'own' })
+$('all').addEventListener('click', async () => { for (const d of done) { save(d.file, d.name); await new Promise(r => setTimeout(r, 350)) } })
+document.addEventListener('dragover', e => e.preventDefault())
+document.addEventListener('drop', e => { e.preventDefault(); if (e.dataTransfer.files.length) work(e.dataTransfer.files) })</script>
+</body>
+</html>
