@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0, December 28, 2026
 
 New look: the scene on top, one clear box for what you put in, and it stays readable with a dark mode add-on. Tapping a size replaces the list.
 
