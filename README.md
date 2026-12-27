@@ -4,7 +4,7 @@
 
 “File too large”? Pick the limit and your photos. You get copies that fit, without the hidden location, date and phone model. Your photos never leave your device.
 
-<img src="docs/phone.png" width="300" alt="Small Photo on a phone: 5.2 MB became 198 KB, and the exact place was taken out">
+<img src="docs/phone.png" width="300" alt="Small Photo on a phone: 6.3 MB became 199 KB, and the exact place was taken out">
 
 ## Why
 
