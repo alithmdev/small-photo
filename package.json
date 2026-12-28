@@ -1,6 +1,6 @@
 {
   "name": "small-photo",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Make photos fit under a size limit and take out the hidden location. Runs in your browser, nothing is uploaded.",
   "license": "MIT",
   "author": "Ali Ibrahim (https://alithm.dev)",

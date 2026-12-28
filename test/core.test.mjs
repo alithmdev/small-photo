@@ -63,3 +63,9 @@ test('names and sizes', () => {
   assert.deepEqual([newName('IMG_1.HEIC', used), newName('IMG_1.jpg', used), newName('a/b:c', used), newName('', used)], ['IMG_1-small.jpg', 'IMG_1-small-2.jpg', 'a-b-c-small.jpg', 'photo-small.jpg'])
   assert.deepEqual([showSize(900), showSize(345_678), showSize(999_700), showSize(12_400_000)], ['900 bytes', '346 KB', '1.0 MB', '12 MB'])
 })
+test('a long screenshot keeps its width', async () => {
+  const r = await fitUnder(camera(), { width: 1080, height: 15000, most: 50_000_000 })
+  assert.deepEqual([r.width, r.height], [1080, 15000])
+  const big = await fitUnder(camera(), { width: 16320, height: 12240, most: 50_000_000 })
+  assert.ok(big.width * big.height <= 4096 * 4096 && big.width > 4096)
+})

@@ -178,8 +178,9 @@ function fitInside(width, height, most) {
  * Looks for the best looking version that fits under `most` bytes: first less quality, then fewer pixels.
  * @param {(width:number, height:number, quality:number) => Promise<{size:number}>} make draws one version
  */
-async function fitUnder(make, { width, height, most, longest = 4096, best = 0.88, worst = 0.5 }) {
-  let side = Math.min(longest, Math.max(width, height)), small
+async function fitUnder(make, { width, height, most, dots = 4096 * 4096, longest = 16000, best = 0.88, worst = 0.5 }) {
+  // Counts all dots, not only the longest side: a long screenshot keeps its width and stays readable.
+  let side = Math.min(longest, Math.floor(Math.max(width, height) * Math.min(1, Math.sqrt(dots / (width * height))))), small
   for (let round = 0; round < 12; round++) {
     const s = fitInside(width, height, side), top = await make(s.width, s.height, best)
     if (top.size <= most) return { ...s, quality: best, file: top }
