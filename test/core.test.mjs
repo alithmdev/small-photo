@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { fitInside, fitUnder, kindOfPhoto, newName, readHidden, showSize } from '../src/core.mjs'
+import { fitInside, fitUnder, kindOfPhoto, newName, readHidden, showSize, isCut } from '../src/core.mjs'
 
 /** Builds the hidden block a phone writes, so no real photo has to be in here. */
 function exif({ little = false, south = false, west = true, gps = true } = {}) {
@@ -68,4 +68,14 @@ test('a long screenshot keeps its width', async () => {
   assert.deepEqual([r.width, r.height], [1080, 15000])
   const big = await fitUnder(camera(), { width: 16320, height: 12240, most: 50_000_000 })
   assert.ok(big.width * big.height <= 4096 * 4096 && big.width > 4096)
+})
+
+test('a photo that was only half copied is noticed, a whole one never', () => {
+  const by = (...p) => Uint8Array.from(p.flatMap(x => typeof x === 'string' ? [...x].map(c => c.charCodeAt(0)) : x)), size = (n, little) => { const l = [n >>> 24, n >> 16 & 255, n >> 8 & 255, n & 255]; return little ? l.reverse() : l }
+  // The small picture inside a photo has its own end. It must not count as the end of the photo.
+  const jpg = by([255, 216, 255, 225, 0, 10], 'Exif', [255, 216, 255, 217], [255, 218, 0, 4, 1, 1], [9, 9, 9, 255, 217])
+  const png = by([137], 'PNG', [13, 10, 26, 10], size(2), 'IDAT', [1, 2], size(0), size(0), 'IEND', size(0)), webp = by('RIFF', size(12, true), 'WEBP', 'VP8 ', size(0, true))
+  const heic = by(size(16), 'ftypheic', size(0), size(12), 'mdat', [1, 2, 3, 4]), toEnd = by(size(16), 'ftypheic', size(0), size(0), 'mdat', [1, 2]), big = by(size(16), 'ftypheic', size(0), size(1), 'mdat', size(0), size(20), [1, 2, 3, 4])
+  for (const [name, b] of Object.entries({ jpg, png, webp, heic, big })) { assert.equal(isCut(b), false, name); assert.equal(isCut(by([...b], [0, 0, 0, 0, 0, 0, 0, 0, 0])), false, name + ' with something after it'); assert.equal(isCut(b.slice(0, -3)), true, name + ' cut') }
+  assert.equal(isCut(toEnd), false); assert.equal(isCut(new Uint8Array()), false); assert.equal(isCut(by('GIF89a')), false)
 })

@@ -20,7 +20,7 @@ Forms, email and job sites have size limits, and phone photos are far over them.
 ## Good to know
 
 - Copies are JPG. See-through backgrounds turn white, moving pictures become still ones
-- iPhone HEIC photos open in Safari. Other browsers may not be able to, and the page says so
+- iPhone HEIC photos open too. Where the browser can’t do it alone, the page on alithm.dev loads a reader for them, once: [libheif](https://github.com/strukturag/libheif), LGPL-3.0, from [Free PDF](https://github.com/alithmdev/free-pdf/tree/main/web/vendor/heif). A copy you saved doesn’t have it, and says so
 - It can’t hide what is in the picture itself, like a street sign
 
 ## Work on it

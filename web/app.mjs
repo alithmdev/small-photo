@@ -1,4 +1,4 @@
-import { fitUnder, kindOfPhoto, newName, readHidden, showSize } from '../src/core.mjs'
+import { fitUnder, isCut, kindOfPhoto, newName, readHidden, showSize } from '../src/core.mjs'
 const $ = id => document.getElementById(id)
 const el = (tag, words, cls) => { const e = document.createElement(tag); if (words) e.textContent = words; if (cls) e.className = cls; return e }
 
@@ -17,15 +17,43 @@ const save = (file, name) => { const a = document.createElement('a'), url = URL.
 async function openPhoto(file) {
   const url = URL.createObjectURL(file), img = new Image()
   img.src = url
-  try { await img.decode(); if (!img.naturalWidth) throw new Error('empty'); return { img, free: () => URL.revokeObjectURL(url) } } catch (e) { URL.revokeObjectURL(url); throw e }
+  try { await img.decode(); if (!img.naturalWidth) throw new Error('empty'); return { img, width: img.naturalWidth, height: img.naturalHeight, free: () => URL.revokeObjectURL(url) } } catch (e) { URL.revokeObjectURL(url); throw e }
+}
+
+/** Most browsers can't open iPhone photos. Our own site has a reader for them, the one Free PDF uses. It comes here only when it is needed, and it runs on this device. */
+let reader
+function readIphone(bytes) {
+  return new Promise((good, bad) => {
+    const stop = why => { reader?.terminate(); reader = null; bad(new Error(why)) }
+    try { reader ??= new Worker('/pdf/heic.mjs', { type: 'module' }) } catch { return stop('no reader') } // a saved copy of this page has none
+    const late = setTimeout(() => stop('too slow'), 90_000)
+    reader.onerror = e => { e.preventDefault(); clearTimeout(late); stop('no reader') }
+    reader.onmessage = ({ data }) => {
+      clearTimeout(late)
+      if (data.error) return stop('broken')
+      try {
+        const img = document.createElement('canvas'); img.width = data.w; img.height = data.h
+        img.getContext('2d').putImageData(new ImageData(data.pixels, data.w, data.h), 0, 0)
+        good({ img, width: data.w, height: data.h, free: () => { img.width = img.height = 1 } })
+      } catch { stop('too big') }
+    }
+    reader.postMessage({ id: 1, bytes })
+  })
+}
+const WHY = {
+  'no reader': 'This browser can’t open iPhone photos by itself, and the reader for them could not be loaded. Open alithm.dev/small-photo with internet, or use Safari.',
+  'too slow': 'Opening this iPhone photo took too long. Try it on a computer, or in Safari.',
+  'too big': 'This photo is too big for this browser. Try it on a computer.',
+  broken: 'This iPhone photo could not be opened. It may be damaged or only half copied.',
 }
 
 async function one(file, most, box) {
   const bytes = new Uint8Array(await file.arrayBuffer()), hidden = readHidden(bytes)
   let photo
   try { photo = await openPhoto(file) } catch {
-    const why = kindOfPhoto(bytes) === 'heic' ? 'This browser can’t open iPhone HEIC photos. Open this page in Safari, or send the photo to yourself as “Most Compatible”.' : 'This file could not be opened as a photo.'
-    box.append(el('p', why, 'error')); return
+    if (kindOfPhoto(bytes) !== 'heic') { box.append(el('p', bytes.length ? 'This file could not be opened as a photo.' : 'This file is empty.', 'error')); return }
+    const wait = el('p', 'Opening the iPhone photo. The first one takes a moment.'); box.append(wait)
+    try { photo = await readIphone(bytes) } catch (e) { box.append(el('p', WHY[e.message] ?? WHY.broken, 'error')); return } finally { wait.remove() }
   }
   try {
     const canvas = document.createElement('canvas'), pen = canvas.getContext('2d')
@@ -36,7 +64,7 @@ async function one(file, most, box) {
       }
       canvas.toBlob(b => b ? good(b) : bad(new Error('This photo is too big for this browser')), 'image/jpeg', q)
     })
-    const size = { width: photo.img.naturalWidth, height: photo.img.naturalHeight }
+    const size = { width: photo.width, height: photo.height }
     let r = await fitUnder(make, { ...size, most })
     // A photo that already fits shouldn't come back bigger, unless it would have to lose pixels for it.
     if (r.file.size > file.size) { const t = await fitUnder(make, { ...size, most: file.size, worst: 0.6 }); if (!t.tooBig && t.width === r.width) r = t }
@@ -44,6 +72,7 @@ async function one(file, most, box) {
     if (left.place || left.camera) throw new Error('The hidden details could not be taken out')
     done.push({ file: r.file, name })
     box.append(el('p', `${file.size <= most && r.file.size >= file.size * 0.97 ? `It already fit. The copy is ${showSize(r.file.size)}` : `${showSize(file.size)} became ${showSize(r.file.size)}`}, ${r.width} × ${r.height} pixels.`))
+    if (isCut(bytes)) box.append(el('p', 'A part of this photo is missing, as if it was only half copied. Look at the copy before you send it.', 'yellow'))
     if (kindOfPhoto(bytes) === 'gif') box.append(el('p', 'If this one moves, the copy doesn’t. It only keeps the first picture.', 'yellow'))
     if (r.tooBig) box.append(el('p', 'It can’t get under your limit and still be a picture. This is the smallest one.', 'yellow'))
     box.append(el('p', hidden.place ? `The exact place was in it (${hidden.place.lat.toFixed(4)}, ${hidden.place.lon.toFixed(4)}). It’s gone from the copy.` : 'No place was hidden in it.', hidden.place ? 'yellow' : ''))

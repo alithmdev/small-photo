@@ -12,6 +12,27 @@ export function kindOfPhoto(b) {
   return 'other'
 }
 
+/** Is the end of the photo missing, as if it was only half copied? Browsers draw such a photo without a word. */
+export function isCut(b) {
+  const kind = kindOfPhoto(b), v = new DataView(b.buffer, b.byteOffset, b.byteLength), n = b.length
+  if (kind === 'jpeg') {
+    let o = 2
+    while (o + 4 <= n && b[o] === 0xff && b[o + 1] !== 0xda) o += b[o + 1] === 0xff ? 1 : 2 + v.getUint16(o + 2)
+    for (; o + 1 < n; o++) if (b[o] === 0xff && b[o + 1] === 0xd9) return false
+    return true
+  }
+  if (kind === 'png') { for (let o = 8; o + 12 <= n; o += 12 + v.getUint32(o)) if (at(b, o + 4, 'IEND')) return false; return true }
+  if (kind === 'webp') return v.getUint32(4, true) + 8 > n
+  if (kind === 'heic' || kind === 'avif') for (let o = 0; o + 8 <= n;) {
+    let size = v.getUint32(o); if (!size) return false // this part goes to the end
+    if (!/^[\w ]{4}$/.test(String.fromCharCode(...b.subarray(o + 4, o + 8)))) return false // something else after the photo
+    if (size === 1) { if (o + 16 > n) return true; size = Number(v.getBigUint64(o + 8)) }
+    if (size < 8) return false
+    if ((o += size) > n) return true
+  }
+  return false
+}
+
 /** Finds the hidden block of a photo. Same block in all file types, another place in each. */
 function findExif(b, kind) {
   const v = new DataView(b.buffer, b.byteOffset, b.byteLength)

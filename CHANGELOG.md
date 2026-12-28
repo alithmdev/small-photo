@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.3.0, December 28, 2026
+
+iPhone photos (HEIC) open in every browser on alithm.dev. The reader for them is
+only loaded when you pick one, and it runs on your device.
+
+It tells you when a part of a photo is missing, as if it was only half copied.
 
 On a phone or tablet held sideways, or a page at 200 percent, the drawing stands
 beside the words. Before, it lay behind them and made them hard to read.
