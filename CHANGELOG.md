@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1, December 28, 2026
+
+iPhone photos keep their colors. Strong greens, blues and reds came out a little
+dull in browsers that can't open these photos themselves.
+
 ## 0.3.0, December 28, 2026
 
 iPhone photos (HEIC) open in every browser on alithm.dev. The reader for them is

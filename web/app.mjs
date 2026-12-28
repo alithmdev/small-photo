@@ -33,7 +33,7 @@ function readIphone(bytes) {
       if (data.error) return stop('broken')
       try {
         const img = document.createElement('canvas'); img.width = data.w; img.height = data.h
-        img.getContext('2d').putImageData(new ImageData(data.pixels, data.w, data.h), 0, 0)
+        img.getContext('2d').putImageData(new ImageData(data.pixels, data.w, data.h, { colorSpace: data.colors ?? 'srgb' }), 0, 0)
         good({ img, width: data.w, height: data.h, free: () => { img.width = img.height = 1 } })
       } catch { stop('too big') }
     }
