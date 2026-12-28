@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+On a phone or tablet held sideways, or a page at 200 percent, the drawing stands
+beside the words. Before, it lay behind them and made them hard to read.
+
 ## 0.2.1, December 28, 2026
 
 A long screenshot keeps its width, so you can still read it. Before, its longest side was cut to 4,096 pixels.
